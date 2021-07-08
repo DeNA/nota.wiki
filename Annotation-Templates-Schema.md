@@ -366,3 +366,4 @@
 | options.items[n].options.items[n].itemOptions.items          | (Only for options.items[n].type "POINT_GROUP") itemOptions list                                              | --      |
 | options.items[n].options.items[n].itemOptions.items[n].value | (Only for options.items[n].type "POINT_GROUP") String. The itemOption value                                  | --      |
 | options.items[n].options.items[n].itemOptions.items[n].label | (Only for options.items[n].type "POINT_GROUP") String. The itemOption label shown on the screen              | --      |
+
