@@ -167,3 +167,202 @@
 | options.items[n].value    | String. Used as the selected value id                       | --      |
 | options.items[n].hotkey   | String. A key to use as a shortcut for toggle the selection | --      |
 | options.items[n].imageUrl | (Only for options.display "IMAGE") The url to the image     | --      |
+
+### Multiple Selection Label
+```
+
+{
+  "name": "properties",
+  "label": "Properties",
+  "type": "MULTIPLE_SELECTION",
+  "options": {
+    "required": true,
+    "items": [
+      {
+        "label": "Property 1",
+        "value": "1",
+        "hotkey": "1"
+      },
+      {
+        "label": "Property 2",
+        "value": "2",
+        "hotkey": "2"
+      },
+      {
+        "label": "Property 3",
+        "value": "3",
+        "hotkey": "3"
+      },
+      {
+        "label": "Property 3",
+        "value": "3",
+        "hotkey": "3"
+      }
+    ]
+  }
+}
+```
+| key                     | Description                                                                                        | default |
+|-------------------------|----------------------------------------------------------------------------------------------------|---------|
+| name                    | String. Used as the label id                                                                       | --      |
+| label                   | String. Showed on the screen                                                                       | --      |
+| type                    | "MULTIPLE_SELECTION"                                                                               | --      |
+| options                 | Options object                                                                                     | --      |
+| options.default         | Default value                                                                                      | --      |
+| options.required        | If the label is required in order to complete an annotation (at least 1 item needs to be selected) | false   |
+| options.items           | List of items                                                                                      | --      |
+| options.items[n].label  | String. Shown on the screen                                                                        | --      |
+| options.items[n].value  | String. Used as the selected value id                                                              | --      |
+| options.items[n].hotkey | String. A key to use as a shortcut for toggle the selection                                        | --      |
+
+### Text Input Label
+```
+{
+  "name": "event_start",
+  "label": "Start",
+  "type": "TEXT_INPUT",
+  "options": {
+	"default": "0",
+    "required": true,
+    "regExp": "^[0-9]*$",
+    "description": "Insert the start frame number of the event start"
+  }
+}
+```
+| key                 | Description                                                                      | default |
+|---------------------|----------------------------------------------------------------------------------|---------|
+| name                | String. Used as the label id                                                     | --      |
+| label               | String. Showed on the screen                                                     | --      |
+| type                | "TEXT_INPUT"                                                                     | --      |
+| options             | Options object                                                                   | --      |
+| options.default     | Default value (string)                                                           | --      |
+| options.required    | If the label is required in order to complete an annotation (it cannot be empty) | false   |
+| options.regExp      | Regular expression for validation                                                | "*"     |
+| options.description | String. Shown on the screen                                                      | --      |
+
+### Video Timestamp Label
+```
+{
+  "name": "event_start",
+  "label": "Start",
+  "type": "VIDEO_TIMESTAMP",
+  "hotkey": "s",
+  "options": {
+    "required": true,
+    "autoPopulate": true,
+    "manuallyEditable": false,
+    "description": "Insert the start frame number of the event start"
+  }
+}
+```
+| key                      | Description                                                                           | default |
+|--------------------------|---------------------------------------------------------------------------------------|---------|
+| name                     | String. Used as the label id                                                          | --      |
+| label                    | String. Showed on the screen                                                          | --      |
+| type                     | "VIDEO_TIMESTAMP"                                                                     | --      |
+| hotkey                   | Keyboard shortcut that sets the current time                                          | --      |
+| options                  | Options object                                                                        | --      |
+| options.default          | Default value (time in ms)                                                            | --      |
+| options.description      | String. Shown on the screen                                                           | --      |
+| options.required         | If the label is required in order to complete an annotation                           | false   |
+| options.autoPopulate     | If true, when creating the MEDIA_LABELS will set the current video time automatically | false   |
+| options.manuallyEditable | If true, allows to direct input of the time in ms using the keyboard                  | false   |
+
+### Annotation Group Label
+```
+{
+  "name": "annotation_group",
+  "label": "Pose Annotation",
+  "type": "ANNOTATION_GROUP",
+  "options": {
+    "items": [
+      {
+        "name": "head_bbox",
+        "label": "Head Bbox",
+        "type": "RECTANGLE",
+        "color": "rgba(128,0,0,1)"
+      },
+      {
+        "name": "arm_segmentation",
+        "label": "Arm Segmentation",
+        "type": "POLYGON",
+        "color": "rgba(128,0,0,1)",
+        "itemOptions": {
+          "default": "0",
+          "items": [
+            {
+              "value": "0",
+              "label": "Visible"
+            },
+            {
+              "value": "1",
+              "label": "Partially Visible"
+            }
+          ]
+        }
+      },
+      {
+        "name": "key_points",
+        "label": "Pose Key Points",
+        "type": "POINT_GROUP",
+        "options": {
+          "items": [
+            {
+              "name": "right_eye",
+              "label": "Right Eye",
+              "type": "POINT",
+              "color": "rgba(128,0,0,1)",
+              "itemOptions": {
+                "default": "0",
+                "items": [
+                  {
+                    "value": "0",
+                    "label": "Visible"
+                  },
+                  {
+                    "value": "1",
+                    "label": "Partially Visible"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "left_eye",
+              "label": "Left Eye",
+              "type": "POINT",
+              "color": "rgba(0,0,180,1)"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
+```
+| key                                                          | Description                                                                                                  | default |
+|--------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|---------|
+| name                                                         | String. Used as the label id                                                                                 | --      |
+| label                                                        | String. Showed on the screen                                                                                 | --      |
+| type                                                         | "ANNOTATION_GROUP"                                                                                           | --      |
+| options                                                      | Options object                                                                                               | --      |
+| options.items                                                | List of items                                                                                                | --      |
+| options.items[n].name                                        | String. Used as the item value id                                                                            | --      |
+| options.items[n].label                                       | String. Showed on the screen                                                                                 | --      |
+| options.items[n].type                                        | String. The sub-annotation type: "RECTANGLE" "POLYGON" "POINT_GROUP"                                         | --      |
+| options.items[n].color                                       | (Only for options.items[n].type "RECTANGLE" AND  "POLYGON") The annotation line color as a rgba string       | --      |
+| options.items[n].itemOptions                                 | (Only for options.items[n].type "RECTANGLE" AND  "POLYGON") The item options (if any)                        | --      |
+| options.items[n].itemOptions.default                         | (Only for options.items[n].type "RECTANGLE" AND  "POLYGON") The default value for the itemOption             | --      |
+| options.items[n].itemOptions.items                           | (Only for options.items[n].type "RECTANGLE" AND  "POLYGON") itemOptions list                                 | --      |
+| options.items[n].itemOptions.items[n].value                  | (Only for options.items[n].type "RECTANGLE" AND  "POLYGON") String. The itemOption value                     | --      |
+| options.items[n].itemOptions.items[n].label                  | (Only for options.items[n].type "RECTANGLE" AND  "POLYGON") String. The itemOption label shown on the screen | --      |
+| options.items[n].options                                     | (Only for options.items[n].type "POINT_GROUP") The point group options                                       | --      |
+| options.items[n].options.items                               | (Only for options.items[n].type "POINT_GROUP") The point group point list                                    | --      |
+| options.items[n].options.items[n].name                       | (Only for options.items[n].type "POINT_GROUP")  String. Used as the item value id                            | --      |
+| options.items[n].options.items[n].label                      | (Only for options.items[n].type "POINT_GROUP")  String. Shown on the screen                                  | --      |
+| options.items[n].options.items[n].type                       | (Only for options.items[n].type "POINT_GROUP") "POINT"                                                       | --      |
+| options.items[n].options.items[n].color                      | (Only for options.items[n].type "POINT_GROUP")  The annotation line color as a rgba string                   | --      |
+| options.items[n].options.items[n].itemOptions                | (Only for options.items[n].type "POINT_GROUP") The item options (if any)                                     | --      |
+| options.items[n].options.items[n].itemOptions.default        | (Only for options.items[n].type "POINT_GROUP") The default value for the itemOption                          | --      |
+| options.items[n].options.items[n].itemOptions.items          | (Only for options.items[n].type "POINT_GROUP") itemOptions list                                              | --      |
+| options.items[n].options.items[n].itemOptions.items[n].value | (Only for options.items[n].type "POINT_GROUP") String. The itemOption value                                  | --      |
+| options.items[n].options.items[n].itemOptions.items[n].label | (Only for options.items[n].type "POINT_GROUP") String. The itemOption label shown on the screen              | --      |
