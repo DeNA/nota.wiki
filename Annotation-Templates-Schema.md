@@ -11,7 +11,14 @@
   "annotations": []
 }
 ```
-<table class="wrapped confluenceTable"><colgroup><col style="width: 131.0px;" /><col style="width: 660.0px;" /><col /></colgroup><tbody><tr><th class="confluenceTh">key</th><th class="confluenceTh">Description</th><th class="confluenceTh" colspan="1">default</th></tr><tr><td class="confluenceTd">parser</td><td class="confluenceTd"><p>use "jsonv2"</p></td><td class="confluenceTd" colspan="1">--</td></tr><tr><td class="confluenceTd">options</td><td class="confluenceTd">Options object. See below.</td><td class="confluenceTd" colspan="1">see below</td></tr><tr><td class="confluenceTd" colspan="1">mediaOptions</td><td class="confluenceTd" colspan="1">Media related options object. See below.</td><td class="confluenceTd" colspan="1">see below</td></tr><tr><td class="confluenceTd" colspan="1">mediaType</td><td class="confluenceTd" colspan="1">IMAGE or VIDEO</td><td class="confluenceTd" colspan="1">--</td></tr><tr><td class="confluenceTd" colspan="1">mediaExtensions</td><td class="confluenceTd" colspan="1">Media extensions array</td><td class="confluenceTd" colspan="1">--</td></tr><tr><td class="confluenceTd">annotations</td><td class="confluenceTd">Annotations config object list. See below.</td><td class="confluenceTd" colspan="1">[]</td></tr></tbody></table>
+| key             | Description                                | default   |
+|-----------------|--------------------------------------------|-----------|
+| parser          | use "jsonv2"                               | --        |
+| options         | Options object. See below.                 | see below |
+| mediaOptions    | Media related options object. See below.   | see below |
+| mediaType       | IMAGE or VIDEO                             | --        |
+| mediaExtensions | Media extensions array                     | --        |
+| annotations     | Annotations config object list. See below. | []        |
 
 
 ## Options object
