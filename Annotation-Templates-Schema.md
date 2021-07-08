@@ -76,3 +76,94 @@
 | options.videoEvent.start options.videoEvent.end | (Only "MEDIA_LABELS" with at least 2 "VIDEO_TIMESTAMP" labels) If start and end set, event will be shown in video seek bar for review start should refer to the start timestamp label name end should refer to the end timestamp label name | --      |
 | labels                                          | List of label objects. See below.                                                                                                                                                                                                           | [ ]     |
 
+## Label object
+### Boolean Label
+```
+{
+  "name": "invalid",
+  "label": "無効",
+  "type": "BOOLEAN",
+  "hotkey": "i",
+  "options": {
+    "default": false,
+    "required": false,
+    "display": "CHECKBOX"
+  }
+}
+```
+| key              | Description                                                 | default |
+|------------------|-------------------------------------------------------------|---------|
+| name             | String. Used as the label id                                | --      |
+| label            | String. Showed on the screen                                | --      |
+| type             | "BOOLEAN"                                                   | --      |
+| hotkey           | String. A key to use as a shortcut for toggle the selection | --      |
+| options          | Options object                                              | --      |
+| options.default  | Default value                                               | --      |
+| options.required | If the label is required in order to complete an annotation | false   |
+| options.display  | "CHECKBOX"                                                  | --      |
+
+### Single Selection Label
+```
+// RADIO / DROPDOWN
+{
+  "name": "weather",
+  "label": "Weather",
+  "type": "SINGLE_SELECTION",
+  "options": {
+    "required": true,
+    "items": [
+      {
+        "label": "Clear",
+        "value": "clear",
+        "hotkey": "c"
+      },
+      {
+        "label": "Rain",
+        "value": "rain",
+        "hotkey": "r"
+      }
+    ],
+    "display": "RADIO"
+  }
+}
+
+
+// SINGLE SELECTION WITH IMAGE
+{
+  "name": "signal_type",
+  "label": "Signal Type",
+  "type": "SINGLE_SELECTION",
+  "options": {
+    "itemWidth": 57,
+    "required": true,
+    "items": [
+      {
+        "imageUrl": "https://example.com/image1.png",
+        "label": "Signal 1",
+        "value": "1"
+      },
+      {
+        "imageUrl": "https://example.com/image2.png",
+        "label": "Signal 2",
+        "value": "2"
+      }
+    ],
+    "display": "IMAGE"
+  }
+}
+```
+| key                       | Description                                                 | default |
+|---------------------------|-------------------------------------------------------------|---------|
+| name                      | String. Used as the label id                                | --      |
+| label                     | String. Showed on the screen                                | --      |
+| type                      | "SINGLE_SELECTION"                                          | --      |
+| options                   | Options object                                              | --      |
+| options.default           | Default value                                               | --      |
+| options.required          | If the label is required in order to complete an annotation | false   |
+| options.display           | "RADIO" "DROPDOWN" "IMAGE"                                  | --      |
+| options.itemWidth         | (Only for options.display "IMAGE") Number of image pixels   | 50      |
+| options.items             | List of items                                               | --      |
+| options.items[n].label    | String. Shown on the screen                                 | --      |
+| options.items[n].value    | String. Used as the selected value id                       | --      |
+| options.items[n].hotkey   | String. A key to use as a shortcut for toggle the selection | --      |
+| options.items[n].imageUrl | (Only for options.display "IMAGE") The url to the image     | --      |
