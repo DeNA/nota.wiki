@@ -51,7 +51,7 @@
 | key       | Description                                  | default |
 |-----------|----------------------------------------------|---------|
 | framerate | Framerate used for the video control buttons | 25      |
-| timelineVis | Definition of Video Timeline Visualizations. See [below](https://github.com/DeNA/nota/wiki/Annotation-Templates-Schema/_edit#video-timeline-visualization-object)| []     |
+| timelineVis | Definition of Video Timeline Visualizations. See [below](https://github.com/DeNA/nota/wiki/Annotation-Templates-Schema#video-timeline-visualization-object)| []     |
 
 ## Video Timeline Visualization object
 ```
