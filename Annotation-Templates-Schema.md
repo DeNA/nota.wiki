@@ -44,12 +44,32 @@
 ## Media Options object
 ```
 {
-    "framerate": 23
+    "framerate": 23,
+    "timelineVis": []
 }
 ```
 | key       | Description                                  | default |
 |-----------|----------------------------------------------|---------|
 | framerate | Framerate used for the video control buttons | 25      |
+| timelineVis | Definition of Video Timeline Visualizations. See [below](https://github.com/DeNA/nota/wiki/Annotation-Templates-Schema/_edit#video-timeline-visualization-object)| []     |
+
+## Video Timeline Visualization object
+```
+{
+    "id": "prediction_a",
+    "label": "Model A",
+    "min": 0,
+    "max": 1,
+    "color": "red"
+}
+```
+| key       | Description                                  | default |
+|-----------|----------------------------------------------|---------|
+| id | Id of the visualization in the Visualizations file | --     |
+| label | Label to show in the UI | same as id     |
+| min | Timeline chart Y-axis minimum value | 0     |
+| max | Timeline chart Y-axis maximum value | 1     |
+| color | Line color in css format | red     |
 
 ## Annotation object
 ```
