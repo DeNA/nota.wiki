@@ -1,7 +1,3 @@
-!!! This is a WIP feature specification and might change
-
-!!! Current development in [this](https://github.com/DeNA/nota/tree/dev/video_ai_prediction_graph) branch
-
 ## What are Video Timeline Visualizations
 
 Video Timeline Visualizations allow you to visualize a timeline chart. For example, it can be used to visualize model prediction data and compare it with human made annotations, or to help the annotation process. Multiple lines can be shown at the same time.
@@ -39,7 +35,7 @@ Example
   ...
 ```
 
-There is a video Task Template example [here](https://github.com/DeNA/nota/blob/dev/video_ai_prediction_graph/packages/nota-server/testfiles/video_template.json#L6-L20)
+There is a video Task Template example [here](https://github.com/DeNA/nota/blob/main/packages/nota-server/testfiles/video_template.json)
 
 Full Task Template definition here:
 - [mediaOptions](https://github.com/DeNA/nota/wiki/Annotation-Templates-Schema#media-options-object) object definition
@@ -66,4 +62,4 @@ For example, for the example Task Template we created above, we need to create a
 }
 ``` 
 
-There is an example vis file [here](https://github.com/DeNA/nota/blob/dev/video_ai_prediction_graph/packages/nota-server/testfiles/videos/video_1.mp4.vis.json)
+There is an example vis file [here](https://github.com/DeNA/nota/blob/main/packages/nota-server/testfiles/videos/video_1.mp4.vis.json)
