@@ -58,6 +58,7 @@
 {
     "id": "prediction_a",
     "label": "Model A",
+    "type": "line",
     "min": 0,
     "max": 1,
     "color": "red"
@@ -67,8 +68,9 @@
 |-----------|----------------------------------------------|---------|
 | id | Id of the visualization in the Visualizations file | --     |
 | label | Label to show in the UI | same as id     |
-| min | Timeline chart Y-axis minimum value | 0     |
-| max | Timeline chart Y-axis maximum value | 1     |
+| type | `line` or `backgroundArea` | `line`     |
+| min | Timeline chart Y-axis minimum value (Ignored for type `backgroundArea`) | 0     |
+| max | Timeline chart Y-axis maximum value (Ignored for type `backgroundArea`) | 1     |
 | color | Line color in css format | red     |
 
 ## Annotation object
