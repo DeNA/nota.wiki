@@ -17,6 +17,14 @@ Example
   "mediaOptions": {
     "timelineVis": [
       {
+        "id": "gt",
+        "label": "GT",
+        "min": 0,
+        "max": 1,
+        "type": "backgroundArea",
+        "color": "orange"
+      },
+      {
         "id": "prediction_1",
         "label": "Model 1.0",
         "min": 0,
@@ -45,11 +53,11 @@ After we defined the visualizations, we need to provide the data. The data needs
 
 ## Visualization JSON file format
 
-Visualization files are plain JSON objects, with the `key` needing to match the id we set in the Task Template. The value is an object with a `values` array containing `[video_timestamp_ms, value]` pairs.
+Visualization files are plain JSON objects, with the `key` needing to match the id we set in the Task Template. The value for the lines is an object with a `values` array containing `[video_timestamp_ms, value]` pairs. The value for the background areas is an array containing `[area_start_timestamp_ms, area_end_timestamp_ms]` pairs.
 
 We can add as many data points as we want, but the bigger the file, the longer it will take to load and show depending also on the video length.
 
-For example, for the example Task Template we created above, we need to create a JSON file with `prediction_1` and `prediction_2` data.
+For example, for the example Task Template we created above, we need to create a JSON file with `prediction_1`, `prediction_2` and `gt` data.
 
 ```
 {
@@ -58,7 +66,10 @@ For example, for the example Task Template we created above, we need to create a
   },
   "prediction_2": {
     "values": [[0,0], [100,0.3],...]
-  }
+  },
+  "gt": {
+    "values": [[350,800], [1050,1309],...]
+  },
 }
 ``` 
 
