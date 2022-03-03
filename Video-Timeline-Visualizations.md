@@ -75,7 +75,7 @@ For example, for the example Task Template we created above, we need to create a
 }
 ``` 
 
-There is an example vis file [here](https://github.com/DeNA/nota/blob/main/packages/nota-server/testfiles/videos/video_1.mp4.vis.json)
+There is an example of a single vis file [here](https://github.com/DeNA/nota/blob/main/packages/nota-server/testfiles/videos/video_1.mp4.vis.json)
 
 ### Multiple JSON Files
 
@@ -107,4 +107,10 @@ Following the same example, if we have `prediction_1`, `prediction_2` and `gt`, 
 {
   "values": [[350,800], [1050,1309],...]
 }
+```
+
+There is an example of multiple vis files [here](https://github.com/DeNA/nota/blob/main/packages/nota-server/testfiles/videos/)
+```
+video_2.mp4.vis.GT.json
+video_2.mp4.vis.prediction_1.json
 ```
