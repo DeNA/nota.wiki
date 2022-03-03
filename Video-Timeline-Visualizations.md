@@ -53,6 +53,8 @@ After we defined the visualizations, we need to provide the data. The data needs
 
 ## Visualization JSON file format
 
+### Single JSON file
+
 Visualization files are plain JSON objects, with the `key` needing to match the id we set in the Task Template. The value for the lines is an object with a `values` array containing `[video_timestamp_ms, value]` pairs. The value for the background areas is an array containing `[area_start_timestamp_ms, area_end_timestamp_ms]` pairs.
 
 We can add as many data points as we want, but the bigger the file, the longer it will take to load and show depending also on the video length.
@@ -74,3 +76,32 @@ For example, for the example Task Template we created above, we need to create a
 ``` 
 
 There is an example vis file [here](https://github.com/DeNA/nota/blob/main/packages/nota-server/testfiles/videos/video_1.mp4.vis.json)
+
+### Multiple JSON Files
+
+The format is similar to the one defined above in Single JSON File, but each prediction is separated into its own file.
+Following the same example, if we have `prediction_1`, `prediction_2` and `gt`, we need to create a JSON file for each one, and add the vis id into the filename.
+
+**prediction_1**
+`foo.mp4.vis.prediction_1.json`
+```
+{
+  "values": [[0,0], [100,0.1],...]
+}
+```
+
+**prediction_2**
+`foo.mp4.vis.prediction_2.json`
+```
+{
+  "values": [[0,0], [100,0.3],...]
+}
+```
+
+**gt**
+`foo.mp4.vis.gt.json`
+```
+{
+  "values": [[350,800], [1050,1309],...]
+}
+```
