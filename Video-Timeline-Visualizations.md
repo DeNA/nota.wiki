@@ -83,6 +83,7 @@ The format is similar to the one defined above in Single JSON File, but each pre
 Following the same example, if we have `prediction_1`, `prediction_2` and `gt`, we need to create a JSON file for each one, and add the vis id into the filename.
 
 **prediction_1**
+
 `foo.mp4.vis.prediction_1.json`
 ```
 {
@@ -91,6 +92,7 @@ Following the same example, if we have `prediction_1`, `prediction_2` and `gt`, 
 ```
 
 **prediction_2**
+
 `foo.mp4.vis.prediction_2.json`
 ```
 {
@@ -99,6 +101,7 @@ Following the same example, if we have `prediction_1`, `prediction_2` and `gt`, 
 ```
 
 **gt**
+
 `foo.mp4.vis.gt.json`
 ```
 {
