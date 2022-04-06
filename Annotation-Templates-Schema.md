@@ -45,13 +45,15 @@
 ```
 {
     "framerate": 23,
-    "timelineVis": []
+    "timelineVis": [],
+    "timelineVisPresets: []
 }
 ```
 | key       | Description                                  | default |
 |-----------|----------------------------------------------|---------|
 | framerate | Framerate used for the video control buttons | 25      |
 | timelineVis | Definition of Video Timeline Visualizations. See [below](https://github.com/DeNA/nota/wiki/Annotation-Templates-Schema#video-timeline-visualization-object)| []     |
+| timelineVisPresets | Definition of Video Timeline Visualization Presets. See [below](https://github.com/DeNA/nota/wiki/Annotation-Templates-Schema#video-timeline-visualization-preset-object)| [] |
 
 ## Video Timeline Visualization object
 ```
@@ -72,6 +74,20 @@
 | min | Timeline chart Y-axis minimum value (Ignored for type `backgroundArea`) | 0     |
 | max | Timeline chart Y-axis maximum value (Ignored for type `backgroundArea`) | 1     |
 | color | Line color in css format | red     |
+
+## Video Timeline Visualization Preset object
+```
+{
+    "id": "preset_a",
+    "label": "Preset A",
+    "vis": ["gt", "prediction_a"]
+}
+```
+| key       | Description                                  | default |
+|-----------|----------------------------------------------|---------|
+| id | Id of the preset | --     |
+| label | Label to show in the UI | --     |
+| vis | Array of visualization ids | []     |
 
 ## Annotation object
 ```
