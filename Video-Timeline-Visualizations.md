@@ -114,3 +114,11 @@ There is an example of multiple vis files [here](https://github.com/DeNA/nota/bl
 video_2.mp4.vis.GT.json
 video_2.mp4.vis.prediction_1.json
 ```
+
+## Visualization Presets
+
+Sometimes the number of predictions grows over time when developing new models. Visualization presets allows us to define combinations of predictions that we want to see together.
+
+<img width="658" alt="image" src="https://user-images.githubusercontent.com/3665307/161880531-b1e5139a-3f74-4e96-860d-32a4de2284a0.png">
+
+Visualization Presets can defined inside the `timelineVisPresets` property in the task template as defined [here](https://github.com/DeNA/nota/wiki/Annotation-Templates-Schema#media-options-object)
