@@ -76,7 +76,7 @@
 | name | VARCHAR(191) | UNIQUE |  |
 | description | TEXT | | |
 | project_id | INT | FK | projects.id  |
-| datasource | VARCHAR | | refers to one of the [datasources](https://github.com/DeNA/nota/tree/main/packages/nota-server/src/lib/datasource) |
+| datasource | VARCHAR | | refers to one of the [datasources](https://github.com/DeNA/nota/wiki/Media-Files-Sources-(Datasources)) |
 | status | INT | | -2 - UPDATING ERROR <br/> -1 - CREATING ERROR<br/> 0 - CREATING<br/> 1 - UPDATING<br/>50 - HIDDEN<br/>100 - READY |
 | config | TEXT | | JSON format configuration |
 | is_fetch_sheduled | TINYINT(1) | | automatic fetch items schedule on/off |
