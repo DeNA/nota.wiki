@@ -76,11 +76,81 @@
 | name | VARCHAR(191) | UNIQUE |  |
 | description | TEXT | | |
 | project_id | INT | FK | projects.id  |
-| datasource | STRING | | refers to one of the [datasources](https://github.com/DeNA/nota/tree/main/packages/nota-server/src/lib/datasource) |
+| datasource | VARCHAR | | refers to one of the [datasources](https://github.com/DeNA/nota/tree/main/packages/nota-server/src/lib/datasource) |
 | status | INT | | -2 - UPDATING ERROR <br/> -1 - CREATING ERROR<br/> 0 - CREATING<br/> 1 - UPDATING<br/>50 - HIDDEN<br/>100 - READY |
 | config | TEXT | | JSON format configuration |
-| is_fetch_sheduled | TINYINT(1) | | |
-| fetch_schedule | TEXT | | JSON format fetch_schedule configuration |
+| is_fetch_sheduled | TINYINT(1) | | automatic fetch items schedule on/off |
+| fetch_schedule | TEXT | | JSON format fetch_schedule configuration. Example (lastExecution is populated automatically):<br/> `{"lastExecution":1565934480,"config":{"cron":"* */3 * * *","userId":1}}` |
+| created_at | DATETIME |  |  |
+| updated_at | DATETIME |  |  |
+| created_by | INT | FK | users.id  |
+| updated_by | INT | FK | users.id |
+
+### media_items
+[Migration](https://github.com/DeNA/nota/blob/main/packages/nota-server/migrations/00350-create-media_items.js) /
+[Model](https://github.com/DeNA/nota/blob/main/packages/nota-server/src/models/mediaItem.js)
+
+|  | | | |
+|---|---|---|---|
+| id | INT | PK |  |
+| media_source_id | INT | FK | media_sources.id  |
+| name | VARCHAR | | filename |
+| path | VARCHAR | | path to file within media source |
+| metadata | TEXT | | JSON format item metadata |
+| status | INT | | -100 - DELETED <br/> 0 - NOT FOUND<br/> 1 - OK |
+| config | TEXT | | JSON format configuration |
+| created_at | DATETIME |  |  |
+| updated_at | DATETIME |  |  |
+| created_by | INT | FK | users.id  |
+| updated_by | INT | FK | users.id |
+
+### media_item_tags
+[Migration](https://github.com/DeNA/nota/blob/main/packages/nota-server/migrations/00360-create-media_item_tags.js) /
+[Model](https://github.com/DeNA/nota/blob/main/packages/nota-server/src/models/mediaItemTag.js)
+
+|  | | | |
+|---|---|---|---|
+| media_item_id | INT | PK,FK | media_items.id  |
+| name | VARCHAR(191) | PK | filename |
+| type | INT | | 1 - STRING <br/> 2 - INTEGER<br/> 3 - DATETIME |
+| value_string | VARCHAR | |  |
+| value_integer | INT | |  |
+| value_datetime | DATETIME | |  |
+
+### task_templates
+[Migration](https://github.com/DeNA/nota/blob/main/packages/nota-server/migrations/00400-create-task_templates.js) /
+[Model](https://github.com/DeNA/nota/blob/main/packages/nota-server/src/models/taskTemplate.js)
+
+|  | | | |
+|---|---|---|---|
+| id | INT | PK |  |
+| name | VARCHAR(191) | |  |
+| description | TEXT | | |
+| project_id | INT | FK | projects.id  |
+| template | TEXT | | template in json format. [Format definition](https://github.com/DeNA/nota/wiki/Annotation-Templates-Schema) |
+| created_at | DATETIME |  |  |
+| updated_at | DATETIME |  |  |
+| created_by | INT | FK | users.id  |
+| updated_by | INT | FK | users.id |
+
+### tasks
+[Migration](https://github.com/DeNA/nota/blob/main/packages/nota-server/migrations/00500-create-tasks.js) /
+[Model](https://github.com/DeNA/nota/blob/main/packages/nota-server/src/models/task.js)
+
+|  | | | |
+|---|---|---|---|
+| id | INT | PK |  |
+| name | TEXT | |  |
+| description | TEXT | | |
+| project_id | INT | FK | projects.id  |
+| task_template_id | INT | FK | task_templates.id  |
+| media_source_id | INT | FK | media_sources.id  |
+| media_source_config | TEXT | | task config in json format |
+| status | INT | | -100 DELETED<br/>-2 - UPDATING ERROR<br/>-1 - CREATING ERROR<br/>0 - CREATING<br/>1 - UPDATING<br/>50 - HIDDEN<br/>100 - READY<br/>500 - DONE<br/> |
+| is_fetch_sheduled | TINYINT(1) | | automatic fetch items schedule on/off |
+| is_export_sheduled | TINYINT(1) | | automatic completed items export schedule on/off |
+| fetch_schedule | TEXT | | JSON format fetch_schedule configuration. Example (lastExecution is populated automatically):<br/> `{"lastExecution":1565934480,"config":{"cron":"* */3 * * *","userId":1}}` |
+| export_schedule | TEXT | | JSON format export_schedule configuration. Example (lastExecution is populated automatically):<br/> `{"lastExecution":1565934480,"config":{"cron":"* */3 * * *","userId":1}}` |
 | created_at | DATETIME |  |  |
 | updated_at | DATETIME |  |  |
 | created_by | INT | FK | users.id  |
